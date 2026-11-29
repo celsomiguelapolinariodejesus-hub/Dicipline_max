@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Jornada · Treino e Leitura</title>
+<style>
+/* ===== Cores (tokens) — claro por padrão, escuro por preferência ou botão ===== */
+:root{
+  --bg:#f6f4ff;--card:#fff;--text:#1b1630;--muted:#6a6486;--line:#e4def7;
+  --brand:#7c3aed;--brand2:#ec4899;--lime:#84cc16;--on-brand:#fff;
+  --shadow:0 8px 24px rgba(124,58,237,.14);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e0a1f;--card:#191433;--text:#f4f1ff;--muted:#a9a3c7;--line:#2c2552;
+    --brand:#a78bfa;--brand2:#f472b6;--lime:#bef264;--on-brand:#14092e;
+    --shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e0a1f;--card:#191433;--text:#f4f1ff;--muted:#a9a3c7;--line:#2c2552;
+  --brand:#a78bfa;--brand2:#f472b6;--lime:#bef264;--on-brand:#14092e;
+  --shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+section{padding:44px 0}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+h2{font-size:1.8rem}
+.kicker{color:var(--brand);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+
+/* Botões grandes, fáceis de tocar */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:16px;
+  font:inherit;font-weight:800;cursor:pointer;color:var(--on-brand);text-decoration:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* ===== Cabeçalho ===== */
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;max-width:880px;margin:0 auto}
+.brand{font-weight:900}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 10px;border-radius:10px;white-space:nowrap}
+nav a:hover{color:var(--text)}
+#tema{min-width:48px;min-height:48px;padding:0;font-size:1.2rem}
+
+/* ===== Início ===== */
+.hero{padding:36px 0 56px;text-align:center}
+.hero h1{font-size:clamp(2.4rem,10vw,4.4rem);font-weight:900;letter-spacing:-.03em}
+.grad{background:linear-gradient(135deg,var(--brand),var(--brand2),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.15rem;max-width:520px;margin:0 auto 26px;color:var(--muted)}
+.hero .btn{font-size:1.1rem;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,72,153,.5)}50%{box-shadow:0 0 0 14px rgba(236,72,153,0)}}
+
+/* ===== Linha do tempo ===== */
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--line)}
+.timeline li{position:relative;margin-bottom:18px}
+.timeline li::before{content:"";position:absolute;left:-36px;top:20px;width:17px;height:17px;border-radius:50%;background:var(--brand);border:3px solid var(--bg)}
+.timeline li:last-child::before{background:var(--lime)}
+.timeline h3{font-size:1.1rem;margin-bottom:.2em}
+.timeline p{margin:0}
+
+/* ===== Treino ===== */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.check{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:28px;height:28px;accent-color:var(--lime);flex:none}
+.check input:checked + span{text-decoration:line-through;color:var(--muted)}
+.note{font-size:.88rem;margin-top:12px}
+
+/* ===== Leitura ===== */
+.grid2{display:grid;gap:16px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.big{font-size:3rem;font-weight:900;line-height:1}
+.bar{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .6s ease}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.row .btn{flex:1;min-width:76px}
+.goal{display:flex;align-items:center;gap:10px}
+.goal .btn{min-width:52px;padding:0}
+.books{list-style:none;padding:0;margin:0}
+.books label{display:flex;gap:12px;align-items:center;min-height:56px;border-bottom:1px solid var(--line);cursor:pointer}
+.books label:last-child{border-bottom:0}
+.books input{width:26px;height:26px;accent-color:var(--lime);flex:none}
+.books small{display:block;color:var(--muted)}
+
+/* ===== Acompanhamento ===== */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}
+.day{text-align:center;padding:10px 0;border-radius:14px;background:var(--bg);border:2px solid var(--line);font-size:.78rem;font-weight:800}
+.day.hoje{border-color:var(--brand)}
+.day span{display:block;font-size:1.05rem;min-height:1.6em}
+.stat{margin:14px 0}
+.stat div:first-child{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+
+/* ===== Dicas ===== */
+.tips{display:grid;gap:14px}
+@media(min-width:700px){.tips{grid-template-columns:1fr 1fr}}
+.tip .em{font-size:2rem}
+.tip ul{margin:0;padding-left:20px}
+
+/* ===== Rodapé e aviso ===== */
+footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);background:var(--text);color:var(--bg);padding:14px 20px;border-radius:16px;font-weight:800;transition:transform .35s;z-index:20;max-width:90%;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+
+/* Animação de entrada ao rolar */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">💪 Minha Jornada</div>
+  <nav aria-label="Seções">
+    <a href="#historia">História</a><a href="#treino">Treino</a><a href="#leitura">Leitura</a><a href="#semana">Semana</a><a href="#dicas">Dicas</a>
+  </nav>
+  <button id="tema" class="btn ghost" aria-label="Alternar modo escuro">🌙</button>
+</header>
+
+<main class="wrap">
+
+<!-- 1. INÍCIO -->
+<section class="hero" id="inicio">
+  <div class="kicker">Dia 1 de uma nova versão de mim</div>
+  <h1>Eu decidi <span class="grad">mudar.</span></h1>
+  <p>Pequenos passos, todos os dias, levam a lugares enormes. Treinar o corpo e alimentar a mente: um dia de cada vez.</p>
+  <a class="btn" href="#treino">Começar agora →</a>
+</section>
+
+<!-- 2. MINHA HISTÓRIA -->
+<section id="historia" class="rev">
+  <div class="kicker">Minha história</div>
+  <h2>De onde eu vim</h2>
+  <ol class="timeline">
+    <li class="card"><h3>😴 Antes</h3><p>Horas no celular e no sofá. Subir a escada já me deixava sem fôlego e eu nem terminava os livros que começava.</p></li>
+    <li class="card"><h3>💡 A decisão</h3><p>Cansei de me sentir sem energia. Prometi tentar por 30 dias, sem pressão e sem me comparar com ninguém.</p></li>
+    <li class="card"><h3>👟 Primeiros passos</h3><p>Três treinos por semana de uns 20 minutos, em casa, e 15 páginas por dia antes de dormir.</p></li>
+    <li class="card"><h3>🔥 Hoje</h3><p>Mais disposição, sono melhor e um hábito que já faz parte do meu dia. E eu ainda estou só começando.</p></li>
+  </ol>
+</section>
+
+<!-- 3. TREINO -->
+<section id="treino" class="rev">
+  <div class="kicker">Treino</div>
+  <h2>3 dias por semana, só com o peso do corpo</h2>
+  <p class="muted">Segunda, quarta e sexta. Marque cada exercício ao terminar. Descanse 60 segundos entre as séries.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="card" id="lista-treino"></div>
+  <p class="note muted">⚠️ Se sentir dor, tontura ou tiver qualquer condição de saúde, pare e converse com um adulto responsável ou com o professor de Educação Física.</p>
+</section>
+
+<!-- 4. LEITURA -->
+<section id="leitura" class="rev">
+  <div class="kicker">Leitura</div>
+  <h2>Páginas por dia</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="muted">Hoje eu li</div>
+      <div class="big"><span id="pg-hoje">0</span><small class="muted" style="font-size:1rem"> / <span id="meta-txt">15</span> pág.</small></div>
+      <div class="bar" style="margin:12px 0"><i id="barra-hoje"></i></div>
+      <div class="row">
+        <button class="btn" data-add="5">+5</button>
+        <button class="btn" data-add="10">+10</button>
+        <button class="btn" data-add="20">+20</button>
+        <button class="btn ghost" data-add="-5" aria-label="Desfazer 5 páginas">−5</button>
+      </div>
+      <div class="goal">
+        <span class="muted">Minha meta:</span>
+        <button class="btn ghost" data-meta="-5" aria-label="Diminuir meta">−</button>
+        <strong id="meta-val">15</strong>
+        <button class="btn ghost" data-meta="5" aria-label="Aumentar meta">+</button>
+      </div>
+      <p class="muted" style="margin:14px 0 0">Total desde que comecei: <strong id="pg-total">0</strong> páginas 📚</p>
+    </div>
+    <div class="card">
+      <h3>Livros para começar</h3>
+      <ul class="books" id="livros"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ACOMPANHAMENTO -->
+<section id="semana" class="rev">
+  <div class="kicker">Acompanhamento</div>
+  <h2>Minha semana</h2>
+  <div class="card">
+    <div class="week" id="semana-grid"></div>
+    <div class="stat"><div><span>Treinos</span><span id="t-treino"></span></div><div class="bar"><i id="b-treino"></i></div></div>
+    <div class="stat"><div><span>Dias com meta de leitura</span><span id="t-leitura"></span></div><div class="bar"><i id="b-leitura"></i></div></div>
+    <div class="stat"><div><span>Páginas na semana</span><span id="t-pag"></span></div></div>
+    <p class="muted" style="margin:0">🏋️ treino feito · 📖 meta de leitura batida. A semana recomeça toda segunda-feira.</p>
+  </div>
+</section>
+
+<!-- 6. DICAS -->
+<section id="dicas" class="rev">
+  <div class="kicker">Dicas</div>
+  <h2>O que faz a diferença</h2>
+  <div class="tips">
+    <div class="card tip"><div class="em">🌙</div><h3>Sono</h3><ul><li>Adolescentes precisam de 8 a 10 horas por noite.</li><li>Telas desligadas 1 hora antes de dormir.</li><li>Horário parecido todos os dias.</li></ul></div>
+    <div class="card tip"><div class="em">🥗</div><h3>Alimentação</h3><ul><li>Beba água ao longo do dia.</li><li>Inclua fruta, legumes e proteína nas refeições.</li><li>Não pule o café da manhã.</li></ul></div>
+    <div class="card tip"><div class="em">🎯</div><h3>Foco</h3><ul><li>Deixe o celular em outro cômodo ao ler.</li><li>Blocos de 25 minutos com pausa de 5.</li><li>Uma coisa de cada vez.</li></ul></div>
+    <div class="card tip"><div class="em">🔁</div><h3>Constância</h3><ul><li>Comece pequeno: 2 minutos já contam.</li><li>Nunca falhe duas vezes seguidas.</li><li>Marque aqui no site: ver o progresso motiva.</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. RODAPÉ -->
+<footer>
+  <div class="wrap">
+    <p>Feito com 💜 por quem decidiu começar. Seu progresso fica salvo só neste navegador.</p>
+    <button class="btn ghost" id="zerar">Zerar meu progresso</button>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== DADOS (personalize aqui) ===== */
+const TREINOS = [
+  { dia: 0, nome: "Seg", titulo: "Treino A · Base", itens: [
+    "Aquecimento: polichinelos (2 min)", "Agachamento livre (3×10)", "Flexão com joelhos no chão (3×6)", "Prancha (3×20 s)", "Alongamento (5 min)" ]},
+  { dia: 2, nome: "Qua", titulo: "Treino B · Pernas e peito", itens: [
+    "Aquecimento: marcha no lugar (3 min)", "Afundo alternado (3×8 por perna)", "Flexão inclinada, mãos no sofá (3×8)", "Ponte de glúteos (3×12)", "Alongamento (5 min)" ]},
+  { dia: 4, nome: "Sex", titulo: "Treino C · Força total", itens: [
+    "Aquecimento: pular corda imaginária (2 min)", "Agachamento com pausa (3×8)", "Remada com mochila (3×10)", "Prancha lateral (2×15 s cada lado)", "Alongamento (5 min)" ]}
+];
+const LIVROS = [
+  ["Percy Jackson e o Ladrão de Raios", "Rick Riordan · aventura"],
+  ["Extraordinário", "R. J. Palacio · superação"],
+  ["A Culpa é das Estrelas", "John Green · drama"],
+  ["Jogos Vorazes", "Suzanne Collins · ação"],
+  ["Hábitos Atômicos", "James Clear · hábitos"],
+  ["O Pequeno Príncipe", "Antoine de Saint-Exupéry · clássico curto"]
+];
+const DIAS = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const CHAVE = "jornada-habitos-v1";
+
+/* ===== ESTADO + localStorage (sempre protegido com try/catch) ===== */
+const pad = n => String(n).padStart(2, "0");
+function inicioDaSemana() {            // segunda-feira desta semana (AAAA-MM-DD)
+  const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+const hoje = (new Date().getDay() + 6) % 7;   // 0 = segunda ... 6 = domingo
+function novoEstado() { return { semana: inicioDaSemana(), meta: 15, checks: {}, paginas: {}, livros: {}, total: 0 }; }
+function carregar() {
+  let s = novoEstado();
+  try { const salvo = JSON.parse(localStorage.getItem(CHAVE)); if (salvo && typeof salvo === "object") s = Object.assign(s, salvo); } catch (e) {}
+  if (s.semana !== inicioDaSemana()) { s.semana = inicioDaSemana(); s.checks = {}; s.paginas = {}; }  // nova semana: zera treinos e dias
+  return s;
+}
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {} }
+let estado = carregar();
+let abaAtual = (TREINOS.find(t => t.dia >= hoje) || TREINOS[0]).dia;
+
+/* ===== Utilidades ===== */
+const $ = id => document.getElementById(id);
+let tToast;
+function aviso(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tToast); tToast = setTimeout(() => t.classList.remove("on"), 2600); }
+const treinoFeito = t => { const c = estado.checks[t.dia] || []; return t.itens.every((_, i) => c[i]); };
+const metaBatida = d => (estado.paginas[d] || 0) >= estado.meta;
+
+/* ===== TREINO ===== */
+function renderTreino() {
+  $("tabs").innerHTML = TREINOS.map(t =>
+    `<button class="tab" role="tab" data-aba="${t.dia}" aria-selected="${t.dia === abaAtual}">${t.nome}${treinoFeito(t) ? " ✓" : ""}</button>`).join("");
+  const t = TREINOS.find(x => x.dia === abaAtual), c = estado.checks[t.dia] || [];
+  $("lista-treino").innerHTML = `<h3>${t.titulo}</h3>` + t.itens.map((it, i) =>
+    `<label class="check"><input type="checkbox" data-ex="${i}" ${c[i] ? "checked" : ""}><span>${it}</span></label>`).join("");
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-aba]"); if (b) { abaAtual = +b.dataset.aba; renderTreino(); } });
+$("lista-treino").addEventListener("change", e => {
+  const i = e.target.dataset.ex; if (i === undefined) return;
+  const t = TREINOS.find(x => x.dia === abaAtual);
+  const antes = treinoFeito(t);
+  const c = estado.checks[t.dia] = estado.checks[t.dia] || [];
+  c[+i] = e.target.checked;
+  salvar(); renderTreino(); renderSemana();
+  if (!antes && treinoFeito(t)) aviso("Treino concluído! Você é uma máquina 🔥");
+});
+
+/* ===== LEITURA ===== */
+function renderLeitura() {
+  const hojePg = estado.paginas[hoje] || 0;
+  $("pg-hoje").textContent = hojePg; $("meta-txt").textContent = estado.meta; $("meta-val").textContent = estado.meta;
+  $("pg-total").textContent = estado.total;
+  $("barra-hoje").style.width = Math.min(100, hojePg / estado.meta * 100) + "%";
+  $("livros").innerHTML = LIVROS.map((l, i) =>
+    `<li><label><input type="checkbox" data-livro="${i}" ${estado.livros[i] ? "checked" : ""}><span>${l[0]}<small>${l[1]}</small></span></label></li>`).join("");
+}
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"), meta = e.target.closest("[data-meta]");
+  if (add) {
+    const antes = metaBatida(hoje), atual = estado.paginas[hoje] || 0;
+    const novo = Math.max(0, atual + +add.dataset.add);
+    estado.total = Math.max(0, estado.total + (novo - atual)); estado.paginas[hoje] = novo;
+    salvar(); renderLeitura(); renderSemana();
+    if (!antes && metaBatida(hoje)) aviso("Meta de leitura batida! 📖✨");
+  }
+  if (meta) { estado.meta = Math.min(100, Math.max(5, estado.meta + +meta.dataset.meta)); salvar(); renderLeitura(); renderSemana(); }
+});
+$("livros").addEventListener("change", e => {
+  const i = e.target.dataset.livro; if (i === undefined) return;
+  estado.livros[i] = e.target.checked; salvar();
+  if (e.target.checked) aviso("Livro concluído! 🎉");
+});
+
+/* ===== ACOMPANHAMENTO ===== */
+function renderSemana() {
+  $("semana-grid").innerHTML = DIAS.map((nome, d) => {
+    const treino = TREINOS.find(t => t.dia === d);
+    const ico = (treino && treinoFeito(treino) ? "🏋️" : "") + (metaBatida(d) ? "📖" : "");
+    return `<div class="day ${d === hoje ? "hoje" : ""}">${nome}<span>${ico || "·"}</span></div>`;
+  }).join("");
+  const feitos = TREINOS.filter(treinoFeito).length;
+  const diasLeitura = DIAS.filter((_, d) => metaBatida(d)).length;
+  const pgSemana = Object.values(estado.paginas).reduce((a, b) => a + b, 0);
+  $("t-treino").textContent = feitos + " de " + TREINOS.length;
+  $("b-treino").style.width = feitos / TREINOS.length * 100 + "%";
+  $("t-leitura").textContent = diasLeitura + " de 7";
+  $("b-leitura").style.width = diasLeitura / 7 * 100 + "%";
+  $("t-pag").textContent = pgSemana + " páginas";
+}
+
+/* ===== TEMA (claro/escuro) ===== */
+function aplicarTema(t) { document.documentElement.setAttribute("data-theme", t); $("tema").textContent = t === "dark" ? "☀️" : "🌙"; }
+let temaSalvo = null; try { temaSalvo = localStorage.getItem(CHAVE + "-tema"); } catch (e) {}
+aplicarTema(temaSalvo || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("tema").addEventListener("click", () => {
+  const novo = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  aplicarTema(novo); try { localStorage.setItem(CHAVE + "-tema", novo); } catch (e) {}
+});
+
+/* ===== RODAPÉ: zerar tudo ===== */
+$("zerar").addEventListener("click", () => {
+  if (confirm("Apagar todo o seu progresso neste navegador?")) {
+    estado = novoEstado(); salvar(); renderTreino(); renderLeitura(); renderSemana(); aviso("Progresso zerado. Bora recomeçar! 💜");
+  }
+});
+
+/* ===== Animação de entrada ao rolar ===== */
+const obs = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); obs.unobserve(x.target); } }), { threshold: .1 });
+document.querySelectorAll(".rev").forEach(el => obs.observe(el));
+
+/* ===== Início ===== */
+renderTreino(); renderLeitura(); renderSemana();
+</script>
+</body>
+</html>
